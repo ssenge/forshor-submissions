@@ -131,6 +131,82 @@ def t1Ops : Prog t1K :=
   , valid_ops.addScaled 0 2 false 0
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 4 3 true 1
+  , valid_ops.addScaled 0 1 false 3
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 2 4 false 2
+  , valid_ops.addScaled 0 2 true 0
+  , valid_ops.shiftR 0 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.shiftR 2 2
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 1 3 true 0
+  , valid_ops.shiftR 1 4
+  , valid_ops.addScaled 2 1 false 4
+  , valid_ops.addScaled 0 4 false 0
+  , valid_ops.shiftR 0 1
+  , valid_ops.addScaled 0 3 true 0
+  , valid_ops.shiftR 0 4
+  , valid_ops.addScaled 4 1 true 1
+  , valid_ops.addScaled 2 3 false 2
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 4 0 true 1
+  , valid_ops.addScaled 2 4 true 0
+  , valid_ops.shiftR 2 2
+  , valid_ops.addScaled 4 2 false 0
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 4 1 false 1
+  , valid_ops.addScaled 2 0 true 1
+  , valid_ops.addScaled 4 3 false 1
+  , valid_ops.phaseProduct 4
+  , valid_ops.addScaled 4 2 true 0
+  , valid_ops.shiftL 2 1
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.addScaled 0 1 true 0
+  , valid_ops.shiftR 0 1
+  , valid_ops.addScaled 0 4 false 4
+  , valid_ops.shiftL 2 1
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.addScaled 2 3 false 2
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 true 1
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.shiftR 2 2
+  , valid_ops.addScaled 0 4 true 4
+  , valid_ops.addScaled 2 3 true 1
+  ]
+
+theorem t1Hpts : t1Pts.length = q t1K := rfl
+
+def t1 : ShorLoweringSetup where
+  k := t1K
+  hk := by decide
+  pts := t1Pts
+  hpts := t1Hpts
+  good := goodToomCookPoints_of_distinct t1Hpts (by decide +kernel)
+  ops := t1Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
+/-! ===== table 2 (k = 5) ===== -/
+
+abbrev t2K : ℕ := 5
+
+def t2Pts : List Point :=
+  [Point.int 0, Point.frac 0, Point.frac (-4), Point.frac 4, Point.frac (-2), Point.frac 2, Point.int (-1), Point.int 1, Point.int 2]
+
+def t2Ops : Prog t2K :=
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 4
+  , valid_ops.shiftL 1 4
+  , valid_ops.addScaled 1 3 false 0
+  , valid_ops.shiftL 2 2
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.shiftL 2 2
+  , valid_ops.addScaled 2 4 false 0
+  , valid_ops.shiftL 0 8
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 4 3 true 1
   , valid_ops.addScaled 2 4 false 2
   , valid_ops.addScaled 0 1 false 3
   , valid_ops.phaseProduct 0
@@ -177,26 +253,26 @@ def t1Ops : Prog t1K :=
   , valid_ops.shiftR 2 1
   ]
 
-theorem t1Hpts : t1Pts.length = q t1K := rfl
+theorem t2Hpts : t2Pts.length = q t2K := rfl
 
-def t1 : ShorLoweringSetup where
-  k := t1K
+def t2 : ShorLoweringSetup where
+  k := t2K
   hk := by decide
-  pts := t1Pts
-  hpts := t1Hpts
-  good := goodToomCookPoints_of_distinct t1Hpts (by decide +kernel)
-  ops := t1Ops
+  pts := t2Pts
+  hpts := t2Hpts
+  good := goodToomCookPoints_of_distinct t2Hpts (by decide +kernel)
+  ops := t2Ops
   consumes := by decide +kernel
   returns := by decide +kernel
 
-/-! ===== table 2 (k = 5) ===== -/
+/-! ===== table 3 (k = 5) ===== -/
 
-abbrev t2K : ℕ := 5
+abbrev t3K : ℕ := 5
 
-def t2Pts : List Point :=
+def t3Pts : List Point :=
   [Point.int 0, Point.frac 0, Point.frac (-2), Point.int (-1), Point.int 1, Point.int (-2), Point.int 2, Point.int 4, Point.int (-4)]
 
-def t2Ops : Prog t2K :=
+def t3Ops : Prog t3K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.phaseProduct 4
   , valid_ops.addScaled 2 1 true 1
@@ -249,26 +325,26 @@ def t2Ops : Prog t2K :=
   , valid_ops.addScaled 0 4 true 8
   ]
 
-theorem t2Hpts : t2Pts.length = q t2K := rfl
+theorem t3Hpts : t3Pts.length = q t3K := rfl
 
-def t2 : ShorLoweringSetup where
-  k := t2K
+def t3 : ShorLoweringSetup where
+  k := t3K
   hk := by decide
-  pts := t2Pts
-  hpts := t2Hpts
-  good := goodToomCookPoints_of_distinct t2Hpts (by decide +kernel)
-  ops := t2Ops
+  pts := t3Pts
+  hpts := t3Hpts
+  good := goodToomCookPoints_of_distinct t3Hpts (by decide +kernel)
+  ops := t3Ops
   consumes := by decide +kernel
   returns := by decide +kernel
 
-/-! ===== table 3 (k = 5) ===== -/
+/-! ===== table 4 (k = 5) ===== -/
 
-abbrev t3K : ℕ := 5
+abbrev t4K : ℕ := 5
 
-def t3Pts : List Point :=
+def t4Pts : List Point :=
   [Point.int 0, Point.frac 0, Point.frac 4, Point.frac (-4), Point.frac 2, Point.frac (-2), Point.int 1, Point.int (-1), Point.int (-2)]
 
-def t3Ops : Prog t3K :=
+def t4Ops : Prog t4K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.phaseProduct 4
   , valid_ops.shiftL 1 4
@@ -327,26 +403,26 @@ def t3Ops : Prog t3K :=
   , valid_ops.shiftR 2 1
   ]
 
-theorem t3Hpts : t3Pts.length = q t3K := rfl
+theorem t4Hpts : t4Pts.length = q t4K := rfl
 
-def t3 : ShorLoweringSetup where
-  k := t3K
+def t4 : ShorLoweringSetup where
+  k := t4K
   hk := by decide
-  pts := t3Pts
-  hpts := t3Hpts
-  good := goodToomCookPoints_of_distinct t3Hpts (by decide +kernel)
-  ops := t3Ops
+  pts := t4Pts
+  hpts := t4Hpts
+  good := goodToomCookPoints_of_distinct t4Hpts (by decide +kernel)
+  ops := t4Ops
   consumes := by decide +kernel
   returns := by decide +kernel
 
-/-! ===== table 4 (k = 4) ===== -/
+/-! ===== table 5 (k = 4) ===== -/
 
-abbrev t4K : ℕ := 4
+abbrev t5K : ℕ := 4
 
-def t4Pts : List Point :=
+def t5Pts : List Point :=
   [Point.frac 0, Point.int 0, Point.int 2, Point.int (-2), Point.int (-1), Point.int 1, Point.frac 2]
 
-def t4Ops : Prog t4K :=
+def t5Ops : Prog t5K :=
   [ valid_ops.phaseProduct 3
   , valid_ops.phaseProduct 0
   , valid_ops.shiftL 2 2
@@ -378,26 +454,26 @@ def t4Ops : Prog t4K :=
   , valid_ops.shiftR 2 1
   ]
 
-theorem t4Hpts : t4Pts.length = q t4K := rfl
+theorem t5Hpts : t5Pts.length = q t5K := rfl
 
-def t4 : ShorLoweringSetup where
-  k := t4K
+def t5 : ShorLoweringSetup where
+  k := t5K
   hk := by decide
-  pts := t4Pts
-  hpts := t4Hpts
-  good := goodToomCookPoints_of_distinct t4Hpts (by decide +kernel)
-  ops := t4Ops
+  pts := t5Pts
+  hpts := t5Hpts
+  good := goodToomCookPoints_of_distinct t5Hpts (by decide +kernel)
+  ops := t5Ops
   consumes := by decide +kernel
   returns := by decide +kernel
 
-/-! ===== table 5 (k = 5) ===== -/
+/-! ===== table 6 (k = 5) ===== -/
 
-abbrev t5K : ℕ := 5
+abbrev t6K : ℕ := 5
 
-def t5Pts : List Point :=
+def t6Pts : List Point :=
   [Point.frac 0, Point.int 0, Point.int 2, Point.int 1, Point.int (-1), Point.frac 2, Point.frac (-2), Point.frac (-4), Point.frac 4]
 
-def t5Ops : Prog t5K :=
+def t6Ops : Prog t6K :=
   [ valid_ops.phaseProduct 4
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 2 3 false 1
@@ -450,26 +526,26 @@ def t5Ops : Prog t5K :=
   , valid_ops.addScaled 4 0 true 8
   ]
 
-theorem t5Hpts : t5Pts.length = q t5K := rfl
+theorem t6Hpts : t6Pts.length = q t6K := rfl
 
-def t5 : ShorLoweringSetup where
-  k := t5K
+def t6 : ShorLoweringSetup where
+  k := t6K
   hk := by decide
-  pts := t5Pts
-  hpts := t5Hpts
-  good := goodToomCookPoints_of_distinct t5Hpts (by decide +kernel)
-  ops := t5Ops
+  pts := t6Pts
+  hpts := t6Hpts
+  good := goodToomCookPoints_of_distinct t6Hpts (by decide +kernel)
+  ops := t6Ops
   consumes := by decide +kernel
   returns := by decide +kernel
 
-/-! ===== table 6 (k = 8) ===== -/
+/-! ===== table 7 (k = 8) ===== -/
 
-abbrev t6K : ℕ := 8
+abbrev t7K : ℕ := 8
 
-def t6Pts : List Point :=
+def t7Pts : List Point :=
   [Point.int 0, Point.frac 0, Point.int 1, Point.int (-1), Point.frac 2, Point.frac (-2), Point.int 2, Point.int (-2), Point.frac 4, Point.frac (-4), Point.int 4, Point.int (-4), Point.frac 8, Point.int 8, Point.int (-8)]
 
-def t6Ops : Prog t6K :=
+def t7Ops : Prog t7K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.phaseProduct 7
   , valid_ops.addScaled 0 2 false 0
@@ -591,41 +667,6 @@ def t6Ops : Prog t6K :=
   , valid_ops.addScaled 1 7 true 18
   ]
 
-theorem t6Hpts : t6Pts.length = q t6K := rfl
-
-def t6 : ShorLoweringSetup where
-  k := t6K
-  hk := by decide
-  pts := t6Pts
-  hpts := t6Hpts
-  good := goodToomCookPoints_of_distinct t6Hpts (by decide +kernel)
-  ops := t6Ops
-  consumes := by decide +kernel
-  returns := by decide +kernel
-
-/-! ===== table 7 (k = 3) ===== -/
-
-abbrev t7K : ℕ := 3
-
-def t7Pts : List Point :=
-  [Point.frac 0, Point.frac (-2), Point.int (-1), Point.int 1, Point.int 0]
-
-def t7Ops : Prog t7K :=
-  [ valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 true 1
-  , valid_ops.addScaled 2 0 false 2
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 false 0
-  , valid_ops.addScaled 2 0 true 2
-  , valid_ops.addScaled 2 0 false 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 false 1
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 2 1 true 0
-  , valid_ops.addScaled 2 0 true 0
-  , valid_ops.phaseProduct 0
-  ]
-
 theorem t7Hpts : t7Pts.length = q t7K := rfl
 
 def t7 : ShorLoweringSetup where
@@ -643,9 +684,44 @@ def t7 : ShorLoweringSetup where
 abbrev t8K : ℕ := 3
 
 def t8Pts : List Point :=
-  [Point.int 0, Point.int (-2), Point.int (-1), Point.int 1, Point.frac 0]
+  [Point.frac 0, Point.frac (-2), Point.int (-1), Point.int 1, Point.int 0]
 
 def t8Ops : Prog t8K :=
+  [ valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 true 1
+  , valid_ops.addScaled 2 0 false 2
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 0
+  , valid_ops.addScaled 2 0 true 2
+  , valid_ops.addScaled 2 0 false 0
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 false 1
+  , valid_ops.phaseProduct 2
+  , valid_ops.addScaled 2 1 true 0
+  , valid_ops.addScaled 2 0 true 0
+  , valid_ops.phaseProduct 0
+  ]
+
+theorem t8Hpts : t8Pts.length = q t8K := rfl
+
+def t8 : ShorLoweringSetup where
+  k := t8K
+  hk := by decide
+  pts := t8Pts
+  hpts := t8Hpts
+  good := goodToomCookPoints_of_distinct t8Hpts (by decide +kernel)
+  ops := t8Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
+/-! ===== table 9 (k = 3) ===== -/
+
+abbrev t9K : ℕ := 3
+
+def t9Pts : List Point :=
+  [Point.int 0, Point.int (-2), Point.int (-1), Point.int 1, Point.frac 0]
+
+def t9Ops : Prog t9K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 1
   , valid_ops.addScaled 0 2 false 2
@@ -661,33 +737,6 @@ def t8Ops : Prog t8K :=
   , valid_ops.phaseProduct 2
   ]
 
-theorem t8Hpts : t8Pts.length = q t8K := rfl
-
-def t8 : ShorLoweringSetup where
-  k := t8K
-  hk := by decide
-  pts := t8Pts
-  hpts := t8Hpts
-  good := goodToomCookPoints_of_distinct t8Hpts (by decide +kernel)
-  ops := t8Ops
-  consumes := by decide +kernel
-  returns := by decide +kernel
-
-/-! ===== table 9 (k = 2) ===== -/
-
-abbrev t9K : ℕ := 2
-
-def t9Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 1]
-
-def t9Ops : Prog t9K :=
-  [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 1 0 false 0
-  , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 1 0 true 0
-  ]
-
 theorem t9Hpts : t9Pts.length = q t9K := rfl
 
 def t9 : ShorLoweringSetup where
@@ -700,10 +749,37 @@ def t9 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
+/-! ===== table 10 (k = 2) ===== -/
+
+abbrev t10K : ℕ := 2
+
+def t10Pts : List Point :=
+  [Point.int 0, Point.frac 0, Point.int 1]
+
+def t10Ops : Prog t10K :=
+  [ valid_ops.phaseProduct 0
+  , valid_ops.phaseProduct 1
+  , valid_ops.addScaled 1 0 false 0
+  , valid_ops.phaseProduct 1
+  , valid_ops.addScaled 1 0 true 0
+  ]
+
+theorem t10Hpts : t10Pts.length = q t10K := rfl
+
+def t10 : ShorLoweringSetup where
+  k := t10K
+  hk := by decide
+  pts := t10Pts
+  hpts := t10Hpts
+  good := goodToomCookPoints_of_distinct t10Hpts (by decide +kernel)
+  ops := t10Ops
+  consumes := by decide +kernel
+  returns := by decide +kernel
+
 /-! ===== the policy ===== -/
 
 def policy : ShorPolicySubmission where
-  bands := [(2348, t0), (588, t1), (551, t2), (514, t3), (513, t4), (404, t3), (276, t5), (258, t6), (148, t4), (139, t7), (112, t4), (90, t8), (74, t7), (70, t9), (69, t8), (66, t8), (65, t9)]
+  bands := [(2348, t0), (589, t1), (588, t2), (551, t3), (514, t4), (513, t5), (404, t4), (276, t6), (258, t7), (148, t5), (139, t8), (112, t5), (90, t9), (74, t8), (70, t10), (69, t9), (66, t9), (65, t10)]
   sorted := by decide
 
 def submittedDesign : Shor.SubmissionDesign := { readout := .semiclassical }
