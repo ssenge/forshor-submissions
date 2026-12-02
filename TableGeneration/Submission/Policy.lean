@@ -788,12 +788,11 @@ def submittedComparator : Shor.ComparatorChoice := .hrsPPHybrid
 
 def submittedHybridStep3 : Shor.HybridStep3 := .flagCarry
 
-def submittedHybridApproxCT : Shor.HybridApproxCT := { wide := some 33, carry := some 33, accum := some 33, low := some 33 }
+def submittedHybridApproxCT : Shor.HybridApproxCT := { wide := some 44, carry := some 44, accum := some 46, low := some 46 }
 
 def submittedFullRunDesign : Shor.FullRunDesign :=
-  { data := some ⟨.catalytic, .approximate ⟨188216841486128810900892069, 30, by decide, by decide, by decide⟩⟩,
-    work := some ⟨.catalytic, .approximate ⟨217687074829931972789115646, 30, by decide, by decide, by decide⟩⟩,
+  { data := some ⟨.catalytic, .approximate ⟨376433682972257621801784138, 30, by decide, by decide, by decide⟩⟩,
+    work := some ⟨.catalytic, .approximate ⟨435374149659863945578231292, 30, by decide, by decide, by decide⟩⟩,
     synthesis := some .mixedFallback }
 
 end PolicySubmission
-
