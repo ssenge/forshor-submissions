@@ -254,14 +254,14 @@ def band3 : ShorLoweringSetup where
 abbrev band4K : ℕ := 2
 
 def band4Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 1725436586697640946858688965569256363112777243042596638790631055949824]
+  [Point.int 0, Point.frac 0, Point.int 1]
 
 def band4Ops : Prog band4K :=
   [ valid_ops.phaseProduct 0
   , valid_ops.phaseProduct 1
-  , valid_ops.addScaled 0 1 false 230
+  , valid_ops.addScaled 0 1 false 0
   , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 true 230
+  , valid_ops.addScaled 0 1 true 0
   ]
 
 theorem band4Hpts : band4Pts.length = q band4K := rfl
@@ -276,17 +276,25 @@ def band4 : ShorLoweringSetup where
   consumes := by decide +kernel
   returns := by decide +kernel
 
-abbrev band5K : ℕ := 2
+abbrev band5K : ℕ := 3
 
 def band5Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 1]
+  [Point.int 0, Point.frac 0, Point.int 1, Point.int (-1), Point.int (-2)]
 
 def band5Ops : Prog band5K :=
   [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 1
+  , valid_ops.phaseProduct 2
   , valid_ops.addScaled 0 1 false 0
+  , valid_ops.addScaled 0 2 false 0
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 true 1
   , valid_ops.phaseProduct 0
   , valid_ops.addScaled 0 1 true 0
+  , valid_ops.addScaled 0 2 true 0
+  , valid_ops.addScaled 0 2 false 2
+  , valid_ops.phaseProduct 0
+  , valid_ops.addScaled 0 1 false 1
+  , valid_ops.addScaled 0 2 true 2
   ]
 
 theorem band5Hpts : band5Pts.length = q band5K := rfl
@@ -304,42 +312,9 @@ def band5 : ShorLoweringSetup where
 abbrev band6K : ℕ := 3
 
 def band6Pts : List Point :=
-  [Point.int 0, Point.frac 0, Point.int 1, Point.int (-1), Point.int (-2)]
-
-def band6Ops : Prog band6K :=
-  [ valid_ops.phaseProduct 0
-  , valid_ops.phaseProduct 2
-  , valid_ops.addScaled 0 1 false 0
-  , valid_ops.addScaled 0 2 false 0
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 true 1
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 true 0
-  , valid_ops.addScaled 0 2 true 0
-  , valid_ops.addScaled 0 2 false 2
-  , valid_ops.phaseProduct 0
-  , valid_ops.addScaled 0 1 false 1
-  , valid_ops.addScaled 0 2 true 2
-  ]
-
-theorem band6Hpts : band6Pts.length = q band6K := rfl
-
-def band6 : ShorLoweringSetup where
-  k := band6K
-  hk := by decide
-  pts := band6Pts
-  hpts := band6Hpts
-  good := goodToomCookPoints_of_distinct band6Hpts (by decide +kernel)
-  ops := band6Ops
-  consumes := by decide +kernel
-  returns := by decide +kernel
-
-abbrev band7K : ℕ := 3
-
-def band7Pts : List Point :=
   [Point.frac 0, Point.frac (-2), Point.int (-1), Point.int 1, Point.int 0]
 
-def band7Ops : Prog band7K :=
+def band6Ops : Prog band6K :=
   [ valid_ops.phaseProduct 2
   , valid_ops.addScaled 2 1 true 1
   , valid_ops.addScaled 2 0 false 2
@@ -355,20 +330,20 @@ def band7Ops : Prog band7K :=
   , valid_ops.phaseProduct 0
   ]
 
-theorem band7Hpts : band7Pts.length = q band7K := rfl
+theorem band6Hpts : band6Pts.length = q band6K := rfl
 
-def band7 : ShorLoweringSetup where
-  k := band7K
+def band6 : ShorLoweringSetup where
+  k := band6K
   hk := by decide
-  pts := band7Pts
-  hpts := band7Hpts
-  good := goodToomCookPoints_of_distinct band7Hpts (by decide +kernel)
-  ops := band7Ops
+  pts := band6Pts
+  hpts := band6Hpts
+  good := goodToomCookPoints_of_distinct band6Hpts (by decide +kernel)
+  ops := band6Ops
   consumes := by decide +kernel
   returns := by decide +kernel
 
 def bands : ShorPolicySubmission where
-  bands := [(10000, band0), (9999, band1), (353, band2), (352, band3), (134, band4), (79, band5), (78, band6), (77, band7), (75, band6), (74, band7), (72, band6), (71, band7), (69, band6)]
+  bands := [(10000, band0), (9999, band1), (353, band2), (352, band3), (134, band2), (79, band4), (78, band5), (77, band6), (75, band5), (74, band6), (72, band5), (71, band6), (69, band5)]
   sorted := by decide
   widthRule := .exact
 
