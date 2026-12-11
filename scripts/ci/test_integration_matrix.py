@@ -3,6 +3,8 @@ sliced add, catalytic B2, quotient multiplier} is either admitted or refused BY 
 the options a PhaseTripleProduct file may carry) on the PhaseTripleProduct file; the kick's gradient widths 32, 16, 8 and 4 on Step 2,
 Step 4 and both are admitted alone and refused beside each other option with the same ids. The quotient multiplier is not an offered
 option on this pin: a file naming it is refused by the full-run selector's own sentence.
+The signed-product leaf beside a synthesis method (reference run or HRS-PP-hybrid, global or step-4 method) is the next matrix:
+`test_signed_product_synthesis.py`.
 Each test names the production change that would fail it."""
 import itertools
 import re

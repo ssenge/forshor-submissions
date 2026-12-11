@@ -1,0 +1,922 @@
+{
+ "LS-ctl-hyb-meas-mx": [
+  {
+   "board": "pp",
+   "leaf": null,
+   "row": {
+    "T": 24921215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2493654461503.9644,
+    "baseQubits": 4811,
+    "baseT": 4035806793621.0635,
+    "methods": [
+     "rotation-mixed-fallback"
+    ],
+    "qubits": 4812,
+    "tKind": "expected"
+   },
+   "leaf": null,
+   "row": {
+    "T": 2493654461503.9644,
+    "qubits": 4812,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "mixed_fallback",
+     "sites": {}
+    },
+    "methods": {
+     "mixed_fallback": {
+      "a": 0.53,
+      "b": 4.86,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py mf_site_t",
+      "eps": 3.308457751042227e-13,
+      "epsDia": 6.616915502084454e-13,
+      "kind": "law",
+      "law": "0.53 log2(1/eps_dia) + 4.86",
+      "rate": 26.303220379840873
+     }
+    }
+   }
+  }
+ ],
+ "LS-ctl-ref-coh-mx": [
+  {
+   "board": "pp",
+   "leaf": null,
+   "row": {
+    "T": 24921215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2273694550234.1973,
+    "baseQubits": 13302,
+    "baseT": 3633237524122.465,
+    "methods": [
+     "rotation-mixed-fallback"
+    ],
+    "qubits": 13303,
+    "tKind": "expected"
+   },
+   "leaf": null,
+   "row": {
+    "T": 2273694550234.1973,
+    "qubits": 13303,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "mixed_fallback",
+     "sites": {}
+    },
+    "methods": {
+     "mixed_fallback": {
+      "a": 0.53,
+      "b": 4.86,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py mf_site_t",
+      "eps": 3.736413033096515e-13,
+      "epsDia": 7.47282606619303e-13,
+      "kind": "law",
+      "law": "0.53 log2(1/eps_dia) + 4.86",
+      "rate": 26.210207983860016
+     }
+    }
+   }
+  }
+ ],
+ "LS-ctl-ref-meas-mx": [
+  {
+   "board": "pp",
+   "leaf": null,
+   "row": {
+    "T": 24921215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2273627517475.088,
+    "baseQubits": 9208,
+    "baseT": 3633127264685.6953,
+    "methods": [
+     "rotation-mixed-fallback"
+    ],
+    "qubits": 9209,
+    "tKind": "expected"
+   },
+   "leaf": null,
+   "row": {
+    "T": 2273627517475.088,
+    "qubits": 9209,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "mixed_fallback",
+     "sites": {}
+    },
+    "methods": {
+     "mixed_fallback": {
+      "a": 0.53,
+      "b": 4.86,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py mf_site_t",
+      "eps": 3.736527692332191e-13,
+      "epsDia": 7.473055384664382e-13,
+      "kind": "law",
+      "law": "0.53 log2(1/eps_dia) + 4.86",
+      "rate": 26.210184520083732
+     }
+    }
+   }
+  }
+ ],
+ "LS-hyb-coh-mx": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2493721532466.302,
+    "baseQubits": 8905,
+    "baseT": 4035917274708.639,
+    "methods": [
+     "rotation-mixed-fallback"
+    ],
+    "qubits": 8906,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 8906,
+     "baseT": 2493721532466.302,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-coherent",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168026224312
+    },
+    "qubits": 8929,
+    "rankedT": 2325695308154.302,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 2325695308154.302,
+    "qubits": 8929,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "mixed_fallback",
+     "sites": {}
+    },
+    "methods": {
+     "mixed_fallback": {
+      "a": 0.53,
+      "b": 4.86,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py mf_site_t",
+      "eps": 3.3083678581518414e-13,
+      "epsDia": 6.616735716303683e-13,
+      "kind": "law",
+      "law": "0.53 log2(1/eps_dia) + 4.86",
+      "rate": 26.303241155559764
+     }
+    }
+   }
+  }
+ ],
+ "LS-hyb-meas-dir": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 3976347689909.496,
+    "baseQubits": 4811,
+    "baseT": 4035806793621.0635,
+    "methods": [
+     "rotation-direct"
+    ],
+    "qubits": 4811,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 4811,
+     "baseT": 3976347689909.496,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168021617400
+    },
+    "qubits": 4834,
+    "rankedT": 3808326072509.496,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 3808326072509.496,
+    "qubits": 4834,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "direct",
+     "sites": {}
+    },
+    "methods": {
+     "direct": {
+      "clt": 0.02672081216163068,
+      "eb": 0.09920702999153352,
+      "epsDia": "1/1511278177400",
+      "gridEps": "1/1554944255988",
+      "kind": "measured mean T per angle, upper 95%",
+      "mean": 124.31257142857143,
+      "n": 24500,
+      "provisional": false,
+      "rate": 124.41177845856296,
+      "sd": 2.1339517978439555,
+      "tableFileSha256": "aa04a2c8ee0604229b38a554d3f49ebb711c1551b2f39a13926391287f4539ed",
+      "table_sha256": "3a5843eb58b28ebb21a96425e682bbaef819f3f5cdc453bf2f4999970fcd0ec6",
+      "upper": 124.41177845856296
+     }
+    }
+   }
+  }
+ ],
+ "LS-hyb-meas-fb": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2812828148728.4136,
+    "baseQubits": 4811,
+    "baseT": 4035806793621.0635,
+    "methods": [
+     "rotation-fallback"
+    ],
+    "qubits": 4812,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 4812,
+     "baseT": 2812828148728.4136,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168021617400
+    },
+    "qubits": 4835,
+    "rankedT": 2644806531328.4136,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 2644806531328.4136,
+    "qubits": 4835,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "fallback",
+     "sites": {}
+    },
+    "methods": {
+     "fallback": {
+      "a": 1.03,
+      "b": 5.75,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py fb_site_t",
+      "eps": 3.308457751042227e-13,
+      "epsDia": 6.616915502084454e-13,
+      "kind": "law",
+      "law": "1.03 log2(1/eps_dia) + 5.75",
+      "rate": 47.422673568369994
+     }
+    }
+   }
+  }
+ ],
+ "LS-hyb-meas-mx": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2493654461503.9644,
+    "baseQubits": 4811,
+    "baseT": 4035806793621.0635,
+    "methods": [
+     "rotation-mixed-fallback"
+    ],
+    "qubits": 4812,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 4812,
+     "baseT": 2493654461503.9644,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168021617400
+    },
+    "qubits": 4835,
+    "rankedT": 2325632844103.9644,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 2325632844103.9644,
+    "qubits": 4835,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "mixed_fallback",
+     "sites": {}
+    },
+    "methods": {
+     "mixed_fallback": {
+      "a": 0.53,
+      "b": 4.86,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py mf_site_t",
+      "eps": 3.308457751042227e-13,
+      "epsDia": 6.616915502084454e-13,
+      "kind": "law",
+      "law": "0.53 log2(1/eps_dia) + 4.86",
+      "rate": 26.303220379840873
+     }
+    }
+   }
+  }
+ ],
+ "LS-ref-meas-mx": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2273627517475.088,
+    "baseQubits": 9208,
+    "baseT": 3633127264685.6953,
+    "methods": [
+     "rotation-mixed-fallback"
+    ],
+    "qubits": 9209,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 9209,
+     "baseT": 2273627517475.088,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "reference-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -149427434520
+    },
+    "qubits": 9232,
+    "rankedT": 2124200082955.088,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 2124200082955.088,
+    "qubits": 9232,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "mixed_fallback",
+     "sites": {}
+    },
+    "methods": {
+     "mixed_fallback": {
+      "a": 0.53,
+      "b": 4.86,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py mf_site_t",
+      "eps": 3.736527692332191e-13,
+      "epsDia": 7.473055384664382e-13,
+      "kind": "law",
+      "law": "0.53 log2(1/eps_dia) + 4.86",
+      "rate": 26.210184520083732
+     }
+    }
+   }
+  }
+ ],
+ "SP-H08": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 3871772909936.6973,
+    "baseQubits": 4811,
+    "baseT": 4035806793621.0635,
+    "methods": [
+     "rotation-fallback"
+    ],
+    "qubits": 4812,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 4812,
+     "baseT": 3871772909936.6973,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168021617400
+    },
+    "qubits": 4835,
+    "rankedT": 3703751292536.6973,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 3703751292536.6973,
+    "qubits": 4835,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": null,
+     "sites": {
+      "step4": "fallback"
+     }
+    },
+    "methods": {
+     "fallback": {
+      "a": 1.03,
+      "b": 5.75,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py fb_site_t",
+      "eps": 3.308457751042227e-13,
+      "epsDia": 6.616915502084454e-13,
+      "kind": "law",
+      "law": "1.03 log2(1/eps_dia) + 5.75",
+      "rate": 47.422673568369994
+     }
+    }
+   }
+  }
+ ],
+ "SP-H09": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 4027831750276.7407,
+    "baseQubits": 4811,
+    "baseT": 4035806793621.0635,
+    "methods": [
+     "rotation-direct"
+    ],
+    "qubits": 4811,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 4811,
+     "baseT": 4027831750276.7407,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168021617400
+    },
+    "qubits": 4834,
+    "rankedT": 3859810132876.7407,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 3859810132876.7407,
+    "qubits": 4834,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": null,
+     "sites": {
+      "step4": "direct"
+     }
+    },
+    "methods": {
+     "direct": {
+      "clt": 0.02672081216163068,
+      "eb": 0.09920702999153352,
+      "epsDia": "1/1511278177400",
+      "gridEps": "1/1554944255988",
+      "kind": "measured mean T per angle, upper 95%",
+      "mean": 124.31257142857143,
+      "n": 24500,
+      "provisional": false,
+      "rate": 124.41177845856296,
+      "sd": 2.1339517978439555,
+      "tableFileSha256": "aa04a2c8ee0604229b38a554d3f49ebb711c1551b2f39a13926391287f4539ed",
+      "table_sha256": "3a5843eb58b28ebb21a96425e682bbaef819f3f5cdc453bf2f4999970fcd0ec6",
+      "upper": 124.41177845856296
+     }
+    }
+   }
+  }
+ ],
+ "SP-H26": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2812828148728.4136,
+    "baseQubits": 4811,
+    "baseT": 4035806793621.0635,
+    "methods": [
+     "rotation-fallback"
+    ],
+    "qubits": 4812,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 4812,
+     "baseT": 2812828148728.4136,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168021617400
+    },
+    "qubits": 4835,
+    "rankedT": 2644806531328.4136,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 2644806531328.4136,
+    "qubits": 4835,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "fallback",
+     "sites": {}
+    },
+    "methods": {
+     "fallback": {
+      "a": 1.03,
+      "b": 5.75,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py fb_site_t",
+      "eps": 3.308457751042227e-13,
+      "epsDia": 6.616915502084454e-13,
+      "kind": "law",
+      "law": "1.03 log2(1/eps_dia) + 5.75",
+      "rate": 47.422673568369994
+     }
+    }
+   }
+  }
+ ],
+ "SP-HC04": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 3871883228532.0396,
+    "baseQubits": 8905,
+    "baseT": 4035917274708.639,
+    "methods": [
+     "rotation-fallback"
+    ],
+    "qubits": 8906,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 8906,
+     "baseT": 3871883228532.0396,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "hybrid-coherent",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -168026224312
+    },
+    "qubits": 8929,
+    "rankedT": 3703857004220.0396,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 3703857004220.0396,
+    "qubits": 8929,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": null,
+     "sites": {
+      "step4": "fallback"
+     }
+    },
+    "methods": {
+     "fallback": {
+      "a": 1.03,
+      "b": 5.75,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py fb_site_t",
+      "eps": 3.3083678581518414e-13,
+      "epsDia": 6.616735716303683e-13,
+      "kind": "law",
+      "law": "1.03 log2(1/eps_dia) + 5.75",
+      "rate": 47.42271394382369
+     }
+    }
+   }
+  }
+ ],
+ "SP-RM20": [
+  {
+   "board": "pp",
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseQubits": 4207,
+     "baseT": 24921215.432462126,
+     "extraQubits": 0,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -1260000
+    },
+    "qubits": null,
+    "rankedT": 23661215.432462126,
+    "tKind": "deterministic"
+   },
+   "row": {
+    "T": 23661215.432462126,
+    "qubits": 4207,
+    "tKind": null
+   }
+  },
+  {
+   "board": "full",
+   "expected": {
+    "T": 2555061046693.5723,
+    "baseQubits": 9208,
+    "baseT": 3633127264685.6953,
+    "methods": [
+     "rotation-fallback"
+    ],
+    "qubits": 9209,
+    "tKind": "expected"
+   },
+   "leaf": {
+    "form": "signed_product",
+    "params": {
+     "baseExpected": true,
+     "baseQubits": 9209,
+     "baseT": 2555061046693.5723,
+     "extraQubits": 23,
+     "qubitRule": "largest_leaf_charge_per_phase",
+     "route": "reference-measured",
+     "ruleSha256": "sha256:cc5baba917fd2abd8379575d3da3760a3f79c81708c2e1c0ec7fff67845ded21",
+     "shellDeltaT": -149427434520
+    },
+    "qubits": 9232,
+    "rankedT": 2405633612173.5723,
+    "tKind": "expected"
+   },
+   "row": {
+    "T": 2405633612173.5723,
+    "qubits": 9232,
+    "tKind": "expected"
+   },
+   "synthesis": {
+    "design": {
+     "global": "fallback",
+     "sites": {}
+    },
+    "methods": {
+     "fallback": {
+      "a": 1.03,
+      "b": 5.75,
+      "engine": "Clifford_plus_T_scaling/tcount/fair.py fb_site_t",
+      "eps": 3.736527692332191e-13,
+      "epsDia": 7.473055384664382e-13,
+      "kind": "law",
+      "law": "1.03 log2(1/eps_dia) + 5.75",
+      "rate": 47.24186802959669
+     }
+    }
+   }
+  }
+ ]
+}
