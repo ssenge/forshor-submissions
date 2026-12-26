@@ -2660,6 +2660,74 @@ def _build_pp_primitive_block(
     }
 
 
+def _b2_summary_of_slots(bill: dict[str, Any]) -> dict[str, Any]:
+    """The B2 summary of a per-slot (hybrid partition) bill: its kicked sites, its one width and its phase T, the
+    preparation T. Every B2 row must charge 4 (b2 - 3) + 1 per site at one width b2, with b2 - 3 the resident gradient."""
+    rows = bill["attribution"]
+    b2_rows = [r for r in rows if r.get("owner") == "B2"]
+    if not b2_rows or any(r.get("method") != "catalytic-b2" for r in b2_rows):
+        raise RuntimeError("a per-slot catalyticB2 bill names no B2 rows")
+    sites = sum(int(r["b2_sites"]) for r in b2_rows)
+    phase_t = sum(int(r["b2_phase_T"]) for r in b2_rows)
+    widths = {(int(r["b2_phase_T"]) // int(r["b2_sites"]) - 1) // 4 + 3 for r in b2_rows if int(r["b2_sites"]) > 0}
+    if len(widths) != 1:
+        raise RuntimeError(f"per-slot catalyticB2 rows disagree on the width: {sorted(widths)}")
+    b2 = widths.pop()
+    if any(int(r["b2_phase_T"]) != int(r["b2_sites"]) * (4 * (b2 - 3) + 1) or int(r["b2_sites"]) != int(r["rotations"])
+           for r in b2_rows):
+        raise RuntimeError("a per-slot catalyticB2 row does not charge 4 (b2 - 3) + 1 at each of its rotations")
+    # One resident gradient serves B2 and every catalytic step beside it: the widest of b2 - 3 and the steps' W.
+    widest = max([b2 - 3] + [int(c["W"]) for c in (bill.get("changes") or {}).values() if c.get("kind") == "catalytic_step"])
+    if int(bill["catalyst"]) != widest or int((bill.get("allocation") or {}).get("resident_gradient", widest)) != widest:
+        raise RuntimeError("the per-slot catalyticB2 gradient is not the widest of b2 - 3 and its catalytic steps' W")
+    return {"B2": {"sites": sites, "b": b2, "phase_T": phase_t}, "prep_T": float(bill["prep_T"])}
+
+
+AF_PRIMITIVE_RULE = "shave-rust-primitive/v1"
+AF_WALK_QUBITS = {"pp": 2 * 2048, "ptp": 3 * 2048}
+
+
+def build_af_primitive_block(panel: dict[str, Any], bill: dict[str, Any], board: str, delta: str) -> dict[str, Any]:
+    """`panel.shave.rustPrimitive`: catalytic B2 on the ancilla-free walk, as ForShor-Rust prices it.
+
+    The panel is the plain walk; the primitive replaces its rotations by the uniform B2 kick at the walk's sites (`b - 3`
+    resident catalyst slots and as many carries beside the walk's operands, 4 T per resident slot and 1 per site, one
+    gradient preparation; deterministic), and its price is the row's. Every figure is re-derived here and again by the
+    site's `checkPanel`; a bill that does not add up aborts the export."""
+    if board not in AF_WALK_QUBITS:
+        raise RuntimeError(f"an ancilla-free primitive is priced on a product board, not {board}")
+    base_t = int(panel["tBreakdown"]["tFromToffoliClass"])
+    rotations = int(panel["gateCounts"]["rotation"])
+    half = DELTA_EXACT[delta] / 2
+    attr = bill["attribution"]
+    if not isinstance(attr, dict) or attr.get("method") != "catalytic-b2" or attr.get("overflow") != "shave":
+        raise RuntimeError(f"{board}/{delta}: not an ancilla-free catalytic-b2 bill")
+    sites, b = int(attr["sites"]), int(attr["bits"])
+    resident, carries = int(attr["resident"]), int(attr["carries"])
+    phase_t, prep_t = int(attr["phase_T"]), int(attr["prep_T"])
+    rounding, prep = Fraction(attr["rounding_share"]), Fraction(attr["prep_budget"])
+    ranked = base_t + phase_t + prep_t
+    qubits = AF_WALK_QUBITS[board] + resident + carries
+    if (sites != rotations or resident != b - 3 or carries != b - 3 or phase_t != sites * (4 * resident + 1)
+            or int(attr["arithmetic_T"]) != base_t or PI_UPPER * sites / (1 << b) > rounding or rounding + prep > half):
+        raise RuntimeError(f"catalytic-b2 {board}/{delta}: kick census does not add up")
+    if str(bill.get("T_kind", "")).lower() != "deterministic" or ranked != int(bill["T"]) or qubits != int(bill["Q"]):
+        raise RuntimeError(f"catalytic-b2 {board}/{delta}: derived ({qubits}, {ranked}) vs forshor ({bill['Q']}, {bill['T']})")
+    return {"rule": AF_PRIMITIVE_RULE, "backend": "catalytic-b2", "form": "AF-B2u", "tKind": "deterministic",
+            "sites": sites, "arithmeticT": base_t, "phaseT": phase_t, "b": b, "residentSlots": resident, "carries": carries,
+            "prepT": prep_t, "roundingShare": format_fraction(rounding), "prepBudget": format_fraction(prep),
+            "roundingUpper": format_fraction(PI_UPPER * sites / (1 << b)), "rankedT": ranked, "qubits": qubits}
+
+
+def _af_kick_primitive(submitted: dict[str, Any]) -> bool:
+    """catalytic-b2 declared, or the uniform leaf (its kick form): the walk's kick at every site."""
+    prim = submitted.get("submitted_primitive")
+    if isinstance(prim, dict) and prim.get("backend") == "catalytic-b2":
+        return True
+    leaf = submitted.get("submitted_phase_leaf")
+    return isinstance(leaf, dict) and leaf.get("form") == "uniform"
+
+
 def _build_full_primitive_block(
     full_run: dict[str, Any],
     b2_bill: dict[str, Any],
@@ -2667,6 +2735,10 @@ def _build_full_primitive_block(
 ) -> dict[str, Any]:
     """Build exact `fullRun.primitive` (`fullPrimitiveB2Schema`) passing `checkFullPrimitiveBlock` across all 4 deltas."""
     attr = b2_bill["attribution"]
+    if isinstance(attr, list):
+        # Beside the HRS-PP-hybrid the binary bills per comparator slot (its hybrid partition): B2 owns the slots it kicks,
+        # each at one width, and the rest stay Ross-Selinger rotations. The same B2 summary follows from those rows.
+        attr = _b2_summary_of_slots(b2_bill)
     b2_info = attr["B2"]
     aqft = full_run.get("aqft")
     hybrid = full_run.get("hybrid")
@@ -8615,6 +8687,11 @@ def export_publish_request(
         "backend": "catalytic-b2",
     }
     full_design_fixed = _full_design_fixed_fraction(submitted)
+    # The full run's design (`submitted_full_run`) is priced at 1e-2 only (`submitted_for_board_delta`, the scoping the intake
+    # verifies and seals with): at a tighter preset the board publishes the run without it, so each preset prices exactly the
+    # selectors its sealed bill was priced with.
+    submitted_all = submitted
+    design_flags_all = (has_kick, has_cat_step, has_qft, has_synth, full_design_fixed)
 
     for b in boards:
         b_deltas = (
@@ -8645,6 +8722,12 @@ def export_publish_request(
         deltas_by_board[b] = list(b_deltas)
 
         for delta in b_deltas:
+            submitted = submitted_for_board_delta(submitted_all, "full", delta) if b == "full" else submitted_all
+            if submitted is submitted_all or "submitted_full_run" in submitted:
+                has_kick, has_cat_step, has_qft, has_synth, full_design_fixed = design_flags_all
+            else:
+                has_kick = has_cat_step = has_qft = has_synth = False
+                full_design_fixed = _full_design_fixed_fraction(submitted)
             prod_board = "ptp" if b == "ptp" else "pp"
             _, pp_res = get_plain_product(prod_board, delta)
             panel, panel_eps = _build_product_panel_core(
@@ -8782,6 +8865,20 @@ def export_publish_request(
                         panel_leaf=panel.get("leaf"),
                         shave_signed_shapes=shave_signed_shapes,
                     )
+                    if b == "ptp" and _af_kick_primitive(submitted):
+                        # catalytic-b2 (or the uniform leaf) on the ancilla-free PhaseTripleProduct walk: the binary prices the
+                        # uniform B2 kick at every site. The panel stays the plain walk's census and the kick sits beside it as
+                        # `shave.rustPrimitive`, the row's price, from the request the intake sealed for this board and delta.
+                        af_req: dict[str, Any] = {"board": b, "request": request,
+                                                  "submitted": submitted_for_board_delta(submitted, b, delta)}
+                        if delta != "1e-2":
+                            af_req["delta"] = delta
+                        a_env, a_res = call_cli(binary, af_req, catalog_path)
+                        sidecar_entries.append(_sidecar_entry(b, delta, "af_primitive_overlay", a_env, a_res))
+                        af_prim = build_af_primitive_block(panel, a_res["bill"], b, delta)
+                        panel["shave"]["rustPrimitive"] = af_prim
+                        row_t = float(af_prim["rankedT"])
+                        row_q = int(af_prim["qubits"])
 
                 row = {
                     "rowId": eff_head_sha,
