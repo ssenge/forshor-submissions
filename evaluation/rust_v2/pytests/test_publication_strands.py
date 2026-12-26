@@ -1,4 +1,4 @@
-"""Full-board entries the verifier prices, through the intake and the publication path, on the pinned verifier's replies.
+"""Entries the verifier prices, through the intake and the publication path, on the pinned verifier's replies.
 
 Each entry is verified (`verify_only`) and published (`publish_from`) on the pinned verifier's recorded replies
 (`data/full_strand_*_replay.json.gz`, keyed by the canonical request), and every published row must be the price its
@@ -7,7 +7,9 @@ verification sealed:
 * a catalytic Step 2 on the reference run whose max_error funds 1e-2 only: the intake prices the full run's design at
   1e-2 alone (`submitted_for_board_delta`), so the tighter presets publish the run without it;
 * catalytic-b2 beside the HRS-PP-hybrid, alone and beside a catalytic Step 2: the verifier bills it per comparator slot,
-  and the publisher prices it as `fullRun.primitive` from those rows.
+  and the publisher prices it as `fullRun.primitive` from those rows;
+* catalytic-b2 and the uniform leaf (its kick form) on the ancilla-free PhaseTripleProduct walk: the verifier prices the
+  uniform B2 kick at every site; the panel stays the plain walk and the kick sits beside it as `shave.rustPrimitive`.
 """
 from __future__ import annotations
 
@@ -122,3 +124,39 @@ def test_a_per_slot_b2_bill_that_does_not_add_up_is_refused():
         mutate(b)
         with pytest.raises(RuntimeError):
             export_site_v2._b2_summary_of_slots(b)
+
+
+@pytest.mark.parametrize("stem", ["af_ptp_kick_b2", "af_ptp_kick_uniform"])
+def test_the_kick_on_the_ancilla_free_triple_product_walk_publishes_at_its_sealed_price(tmp_path: Path, stem: str):
+    bills, rows = _verify_and_publish(tmp_path, stem)
+    assert sorted(rows) == sorted(("ptp", d) for d in DELTAS)
+    for d in DELTAS:
+        item = rows[("ptp", d)]
+        prim = item["panel"]["shave"]["rustPrimitive"]
+        assert item["row"]["qubits"] == bills[f"ptp/{d}"]["Q"] == 3 * 2048 + prim["residentSlots"] + prim["carries"]
+        assert item["row"]["T"] == prim["rankedT"] and math.isclose(item["row"]["T"], float(bills[f"ptp/{d}"]["T"]), rel_tol=1e-9)
+        assert item["panel"]["shave"]["qubits"] == item["panel"]["qubits"]
+    assert [rows[("ptp", d)]["row"]["qubits"] for d in DELTAS] == [6224, 6234, 6236, 6250]
+
+
+def test_a_walk_kick_bill_that_does_not_add_up_is_refused():
+    recorded = json.loads(gzip.decompress((DATA / "af_ptp_kick_b2_replay.json.gz").read_bytes()))
+    bill = next(res["bill"] for _env, res in recorded.values()
+                if res and isinstance(res["bill"].get("attribution"), dict) and res["bill"]["attribution"].get("method") == "catalytic-b2")
+    panel = {"tBreakdown": {"tFromToffoliClass": int(bill["attribution"]["arithmetic_T"])},
+             "gateCounts": {"rotation": int(bill["attribution"]["sites"])}}
+    delta = bill.get("delta") or "1e-2"
+    delta = delta if delta in export_site_v2.DELTA_EXACT else "1e-2"
+    export_site_v2.build_af_primitive_block(panel, bill, "ptp", delta)
+    mutations = [
+        lambda b: b["attribution"].__setitem__("phase_T", b["attribution"]["phase_T"] + 1),
+        lambda b: b["attribution"].__setitem__("carries", b["attribution"]["carries"] - 1),
+        lambda b: b.__setitem__("Q", b["Q"] - 1),
+        lambda b: b["attribution"].__setitem__("rounding_share", "1/100000000000000000000"),
+        lambda b: b["attribution"].__setitem__("overflow", "grow"),
+    ]
+    for mutate in mutations:
+        b = copy.deepcopy(bill)
+        mutate(b)
+        with pytest.raises(RuntimeError):
+            export_site_v2.build_af_primitive_block(panel, b, "ptp", delta)
