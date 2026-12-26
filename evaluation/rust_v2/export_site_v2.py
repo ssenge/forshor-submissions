@@ -2660,6 +2660,29 @@ def _build_pp_primitive_block(
     }
 
 
+def _b2_summary_of_slots(bill: dict[str, Any]) -> dict[str, Any]:
+    """The B2 summary of a per-slot (hybrid partition) bill: its kicked sites, its one width and its phase T, the
+    preparation T. Every B2 row must charge 4 (b2 - 3) + 1 per site at one width b2, with b2 - 3 the resident gradient."""
+    rows = bill["attribution"]
+    b2_rows = [r for r in rows if r.get("owner") == "B2"]
+    if not b2_rows or any(r.get("method") != "catalytic-b2" for r in b2_rows):
+        raise RuntimeError("a per-slot catalyticB2 bill names no B2 rows")
+    sites = sum(int(r["b2_sites"]) for r in b2_rows)
+    phase_t = sum(int(r["b2_phase_T"]) for r in b2_rows)
+    widths = {(int(r["b2_phase_T"]) // int(r["b2_sites"]) - 1) // 4 + 3 for r in b2_rows if int(r["b2_sites"]) > 0}
+    if len(widths) != 1:
+        raise RuntimeError(f"per-slot catalyticB2 rows disagree on the width: {sorted(widths)}")
+    b2 = widths.pop()
+    if any(int(r["b2_phase_T"]) != int(r["b2_sites"]) * (4 * (b2 - 3) + 1) or int(r["b2_sites"]) != int(r["rotations"])
+           for r in b2_rows):
+        raise RuntimeError("a per-slot catalyticB2 row does not charge 4 (b2 - 3) + 1 at each of its rotations")
+    # One resident gradient serves B2 and every catalytic step beside it: the widest of b2 - 3 and the steps' W.
+    widest = max([b2 - 3] + [int(c["W"]) for c in (bill.get("changes") or {}).values() if c.get("kind") == "catalytic_step"])
+    if int(bill["catalyst"]) != widest or int((bill.get("allocation") or {}).get("resident_gradient", widest)) != widest:
+        raise RuntimeError("the per-slot catalyticB2 gradient is not the widest of b2 - 3 and its catalytic steps' W")
+    return {"B2": {"sites": sites, "b": b2, "phase_T": phase_t}, "prep_T": float(bill["prep_T"])}
+
+
 def _build_full_primitive_block(
     full_run: dict[str, Any],
     b2_bill: dict[str, Any],
@@ -2667,6 +2690,10 @@ def _build_full_primitive_block(
 ) -> dict[str, Any]:
     """Build exact `fullRun.primitive` (`fullPrimitiveB2Schema`) passing `checkFullPrimitiveBlock` across all 4 deltas."""
     attr = b2_bill["attribution"]
+    if isinstance(attr, list):
+        # Beside the HRS-PP-hybrid the binary bills per comparator slot (its hybrid partition): B2 owns the slots it kicks,
+        # each at one width, and the rest stay Ross-Selinger rotations. The same B2 summary follows from those rows.
+        attr = _b2_summary_of_slots(b2_bill)
     b2_info = attr["B2"]
     aqft = full_run.get("aqft")
     hybrid = full_run.get("hybrid")
@@ -8615,6 +8642,11 @@ def export_publish_request(
         "backend": "catalytic-b2",
     }
     full_design_fixed = _full_design_fixed_fraction(submitted)
+    # The full run's design (`submitted_full_run`) is priced at 1e-2 only (`submitted_for_board_delta`, the scoping the intake
+    # verifies and seals with): at a tighter preset the board publishes the run without it, so each preset prices exactly the
+    # selectors its sealed bill was priced with.
+    submitted_all = submitted
+    design_flags_all = (has_kick, has_cat_step, has_qft, has_synth, full_design_fixed)
 
     for b in boards:
         b_deltas = (
@@ -8645,6 +8677,12 @@ def export_publish_request(
         deltas_by_board[b] = list(b_deltas)
 
         for delta in b_deltas:
+            submitted = submitted_for_board_delta(submitted_all, "full", delta) if b == "full" else submitted_all
+            if submitted is submitted_all or "submitted_full_run" in submitted:
+                has_kick, has_cat_step, has_qft, has_synth, full_design_fixed = design_flags_all
+            else:
+                has_kick = has_cat_step = has_qft = has_synth = False
+                full_design_fixed = _full_design_fixed_fraction(submitted)
             prod_board = "ptp" if b == "ptp" else "pp"
             _, pp_res = get_plain_product(prod_board, delta)
             panel, panel_eps = _build_product_panel_core(
